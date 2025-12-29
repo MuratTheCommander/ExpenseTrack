@@ -1,0 +1,67 @@
+<div class="page-container">
+
+    <app-navbar></app-navbar>
+    <h3>Expenses</h3> <button routerLink="/add-expense" style="margin-bottom: 10px;">Add Expense</button>
+
+
+    <div class="filter-container">
+        <mat-form-field appearance="outline" class="small-field">
+            <mat-label>Name Filter:</mat-label>
+            <input matInput name="nameFilterInput" [(ngModel)]="nameFilterValue" (ngModelChange)="applyFilters()"
+                placeholder="Type to name category...">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="small-field">
+            <mat-label>Category Filter:</mat-label>
+            <input matInput name="categoryFilterInput" [(ngModel)]="categoryFilterValue"
+                (ngModelChange)="applyFilters()" placeholder="Type to filter category...">
+        </mat-form-field>
+
+    </div>
+
+    <table mat-table matSort [dataSource]="datasource">
+
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>NAME</th>
+            <td mat-cell *matCellDef="let expense">{{expense.name}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>AMOUNT</th>
+            <td mat-cell *matCellDef="let expense">{{expense.amount}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>CATEGORY</th>
+            <td mat-cell *matCellDef="let expense">{{expense.category}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>DATE</th>
+            <td mat-cell *matCellDef="let expense">{{expense.date}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="note">
+            <th mat-header-cell *matHeaderCellDef>NOTE</th>
+            <td mat-cell *matCellDef="let expense">{{expense.note}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>ACTIONS</th>
+            <td mat-cell *matCellDef="let expense">
+                <button mat-button [routerLink]="['/add-expense',expense.id]" color="red"
+                    style="background:#1976d2; color:white; padding:4px 12px; margin-right:8px;">Edit</button>
+
+                <button mat-button color="warn" style="background:#d32f2f; color:white; padding:4px 12px;"
+                    (click)="deleteExpense(expense.id)">Delete</button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+
+
+    </table>
+
+</div>

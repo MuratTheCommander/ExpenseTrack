@@ -1,0 +1,22 @@
+.filter-container {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+::ng-deep .filter-container .small-field {
+    width: 220px;
+
+    .mat-mdc-form-field-infix {
+        padding: 8px 0;
+        min-height: 40px;
+    }
+
+    input {
+        font-size: 14px;
+    }
+}
+
+.page-container {
+    padding: 24px; // space all around the screen
+}

@@ -1,0 +1,37 @@
+<div class="page-container">
+    <app-navbar></app-navbar>
+    <button routerLink="/expenses" style="margin-left: 15px;">Go back</button>
+    <h3>Add Expense</h3>
+    <form #addExpenseForm="ngForm" (ngSubmit)="onSubmit(addExpenseForm)">
+
+        <div class="form-member">
+            <label for="name">Name:</label>
+            <input type="text" name="name" required [(ngModel)]="expense.name">
+        </div>
+
+        <div class="form-member">
+            <label for="amount">amount:</label>
+            <input type="number" name="amount" required min="0" [(ngModel)]="expense.amount">
+        </div>
+
+        <div class="form-member">
+            <label for="category">category:</label>
+            <input type="text" name="category" required [(ngModel)]="expense.category">
+        </div>
+
+        <div class="form-member">
+            <label for="date">date:</label>
+            <input type="date" name="date" required [(ngModel)]="expense.date">
+        </div>
+
+        <div class="form-member">
+            <label for="note">note:</label>
+            <input type="text" name="note" [(ngModel)]="expense.note">
+        </div>
+
+        <button type="submit">
+            Submit
+        </button>
+
+    </form>
+</div>
