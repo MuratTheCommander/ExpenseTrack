@@ -39,17 +39,25 @@ export class AddExpenseComponent implements OnInit {
   }
 
   onSubmit(f: any) {
-
     if (f.valid) {
       console.log("form is valid")
       if (!this.route.snapshot.paramMap.get('id')) {
         this.http.post("http://localhost:8080/add-expense", f.value)
           .subscribe({
+            next: () => { this.router.navigate(["/expenses"]) },
+            error: (err) => {
+              console.error("Failed to save expense", err);
+            }
           });
       } else {
-        this.http.put("http://localhost:8080/update-expense/" + this.route.snapshot.paramMap.get('id'), f.value).subscribe({})
+        this.http.put("http://localhost:8080/update-expense/" + this.route.snapshot.paramMap.get('id'), f.value).subscribe({
+          next: () => { this.router.navigate(["/expenses"]) },
+          error: (err) => {
+            console.error("Failed to update expense", err);
+          }
+        })
       }
-      this.router.navigate(["/expenses"]);
+
     } else {
       console.log("Invalid form")
     }
